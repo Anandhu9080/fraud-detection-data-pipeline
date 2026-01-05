@@ -1,0 +1,34 @@
+paths:
+  # For initial exploration
+  raw_csv: "D:/fraud_project/data/daily/synthetic_fraud_data_day1.csv"
+
+  # Batch ETL Paths
+  daily_input: "data/daily"
+  bronze_output: "bronze/transactions"
+  silver_output: "silver/transactions_clean"
+  gold_customer_output: "gold/customer_agg"
+  gold_merchant_output: "gold/merchant_fraud"
+  gold_city_output: "gold/city_amount_stats"
+
+  # Streaming ETL Paths
+  stream_input: "data/stream_input"
+  stream_output_silver: "stream_output/silver"
+  stream_output_gold: "stream_output/gold"
+  stream_checkpoint: "checkpoints/streaming"
+
+  # Metadata and Logs
+  metadata_file: "metadata/last_processed.json"
+  log_file: "logs/app.log"
+
+thresholds:
+  high_value_amount: 1000
+
+spark:
+  app_name: "FraudulentTransactionETL"
+  master: "local[*]"
+  driver_memory: "8g"
+  shuffle_partitions: 8
+
+  # Not used in local mode, but good for portability
+  executor_memory: "4g"
+  executor_instances: 2
